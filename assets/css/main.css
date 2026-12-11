@@ -162,7 +162,7 @@ h6 {
   background-color: var(--background-color);
   padding: 10px 0;
   transition: all 0.5s;
-  z-index: 997;
+  z-index: 1030;
 }
 
 .header .logo {
@@ -171,7 +171,20 @@ h6 {
 
 .header .logo img {
   max-height: 36px;
-  margin-right: 8px;
+  margin-right: 10px;
+}
+
+.header .logo .brand-name {
+  font-family: var(--heading-font);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--heading-color);
+  letter-spacing: 0.3px;
+}
+
+.header .logo .brand-name strong {
+  color: var(--accent-color);
+  font-weight: 700;
 }
 
 .header .logo h1 {
@@ -446,9 +459,15 @@ h6 {
     overflow: hidden;
   }
 
+  .mobile-nav-active .header .btn-getstarted,
+  .mobile-nav-active .btn-getstarted {
+    opacity: 0;
+    pointer-events: none;
+  }
+
   .mobile-nav-active .mobile-nav-toggle {
     color: #fff;
-    position: absolute;
+    position: fixed;
     font-size: 32px;
     top: 15px;
     right: 15px;
@@ -814,7 +833,7 @@ section,
 --------------------------------------------------------------*/
 .hero {
   width: 100%;
-  min-height: 100vh;
+  min-height: 92vh;
   position: relative;
   padding: 120px 0 80px 0;
   display: flex;
@@ -822,7 +841,7 @@ section,
   justify-content: center;
 }
 
-.hero img {
+.hero .hero-bg {
   position: absolute;
   inset: 0;
   display: block;
@@ -834,7 +853,7 @@ section,
 
 .hero:before {
   content: "";
-  background: color-mix(in srgb, var(--background-color), transparent 30%);
+  background: rgba(6, 6, 6, 0.78);
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -845,21 +864,83 @@ section,
   z-index: 3;
 }
 
-.hero h2 {
-  margin: 0;
-  font-size: 56px;
-  font-weight: 700;
-  font-family: var(--nav-font);
+.hero .hero-logo {
+  width: auto;
+  height: 104px;
+  max-width: 100%;
+  object-fit: contain;
+  display: inline-block;
 }
 
-.hero h2 span {
+.hero h1 {
+  margin: 0;
+  font-size: 54px;
+  font-weight: 800;
+  font-family: var(--heading-font);
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+.hero h1 span {
   color: var(--accent-color);
 }
 
-.hero p {
+.hero .hero-subtitle {
+  margin: 12px 0 0 0;
+  font-size: 20px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hero .hero-tagline {
   margin: 10px 0 0 0;
-  font-size: 24px;
-  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero .hero-tagline span {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.hero .btn-hero-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 16px;
+  background: var(--accent-color);
+  color: #151515;
+  border: 2px solid var(--accent-color);
+  transition: 0.3s;
+}
+
+.hero .btn-hero-primary:hover {
+  background: #e5ac3a;
+  border-color: #e5ac3a;
+  color: #151515;
+}
+
+.hero .btn-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  border-radius: 5px;
+  font-weight: 500;
+  font-size: 16px;
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  transition: 0.3s;
+}
+
+.hero .btn-hero-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+  color: #ffffff;
 }
 
 .hero .icon-box {
@@ -903,12 +984,25 @@ section,
 }
 
 @media (max-width: 768px) {
-  .hero h2 {
+  .hero {
+    min-height: 82vh;
+    padding: 100px 0 60px 0;
+  }
+
+  .hero .hero-logo {
+    height: 78px;
+  }
+
+  .hero h1 {
     font-size: 32px;
   }
 
-  .hero p {
-    font-size: 18px;
+  .hero .hero-subtitle {
+    font-size: 17px;
+  }
+
+  .hero .hero-tagline {
+    font-size: 15px;
   }
 }
 
@@ -952,45 +1046,64 @@ section,
   background-color: var(--surface-color);
   text-align: center;
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
-  padding: 80px 20px;
+  border-radius: 6px;
+  padding: 36px 24px 28px 24px;
   height: 100%;
   transition: all ease-in-out 0.3s;
 }
 
-.services .service-item .icon {
-  color: var(--contrast-color);
-  margin: 0 auto;
-  width: 64px;
-  height: 64px;
-  border-radius: 4px;
+.services .service-item .product-img-wrap {
+  height: 120px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 20px;
-  transition: 0.3s;
 }
 
-.services .service-item .icon i {
-  font-size: 28px;
-  transition: ease-in-out 0.3s;
+.services .service-item .product-img-wrap img {
+  max-height: 100%;
+  max-width: 160px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 .services .service-item h3 {
   font-weight: 700;
-  margin: 10px 0 15px 0;
-  font-size: 22px;
+  margin: 0 0 12px 0;
+  font-size: 20px;
   transition: 0.3s;
 }
 
 .services .service-item p {
   line-height: 24px;
   font-size: 14px;
-  margin-bottom: 0;
+  margin-bottom: 20px;
+}
+
+.services .service-item .product-wa-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #151515;
+  background-color: rgba(255, 196, 81, 0.22);
+  border: 1px solid var(--accent-color);
+  transition: 0.25s;
+  align-self: center;
+}
+
+.services .service-item .product-wa-link:hover {
+  background-color: var(--accent-color);
+  color: #151515;
 }
 
 .services .service-item:hover {
-  box-shadow: 0px 0 25px 0 rgba(0, 0, 0, 0.1);
-  transform: translateY(-10px);
+  box-shadow: 0px 8px 28px 0 rgba(0, 0, 0, 0.08);
+  transform: translateY(-6px);
 }
 
 /*--------------------------------------------------------------
@@ -1011,6 +1124,12 @@ section,
   height: 100%;
   object-fit: cover;
   z-index: 1;
+}
+
+@media (max-width: 991px) {
+  .call-to-action img {
+    position: absolute;
+  }
 }
 
 .call-to-action:before {
@@ -1413,45 +1532,95 @@ section,
   font-size: 14px;
 }
 
-.contact .php-email-form {
-  height: 100%;
-}
-
-.contact .php-email-form input[type=text],
-.contact .php-email-form input[type=email],
-.contact .php-email-form textarea {
-  font-size: 14px;
-  padding: 10px 15px;
-  box-shadow: none;
-  border-radius: 0;
+.contact .info-item p a {
   color: var(--default-color);
-  background-color: color-mix(in srgb, var(--background-color), transparent 50%);
-  border-color: color-mix(in srgb, var(--default-color), transparent 80%);
 }
 
-.contact .php-email-form input[type=text]:focus,
-.contact .php-email-form input[type=email]:focus,
-.contact .php-email-form textarea:focus {
-  border-color: var(--accent-color);
+.contact .info-item p a:hover {
+  color: #c88d17;
 }
 
-.contact .php-email-form input[type=text]::placeholder,
-.contact .php-email-form input[type=email]::placeholder,
-.contact .php-email-form textarea::placeholder {
-  color: color-mix(in srgb, var(--default-color), transparent 70%);
+.contact .quote-form {
+  background: var(--surface-color);
+  padding: 28px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
 }
 
-.contact .php-email-form button[type=submit] {
-  color: var(--contrast-color);
-  background: var(--accent-color);
-  border: 0;
-  padding: 10px 30px;
-  transition: 0.4s;
+.contact .quote-form .form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--heading-color);
+  margin-bottom: 6px;
+}
+
+.contact .quote-form input[type=text],
+.contact .quote-form select,
+.contact .quote-form textarea {
+  font-size: 14px;
+  padding: 10px 14px;
+  box-shadow: none;
   border-radius: 4px;
+  color: var(--default-color);
+  background-color: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 78%);
 }
 
-.contact .php-email-form button[type=submit]:hover {
-  background: color-mix(in srgb, var(--accent-color), transparent 20%);
+.contact .quote-form select {
+  padding-right: 36px;
+}
+
+.contact .quote-form input[type=text]:focus,
+.contact .quote-form select:focus,
+.contact .quote-form textarea:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 0.2rem rgba(255, 196, 81, 0.25);
+}
+
+.contact .quote-form .btn-whatsapp-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: #1f8f4e;
+  border: 0;
+  padding: 12px 30px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.contact .quote-form .btn-whatsapp-submit:hover {
+  background: #17723d;
+}
+
+.contact .quote-form .form-helper-note {
+  font-size: 13px;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+}
+
+.contact .quote-form .quote-feedback {
+  display: none;
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.contact .quote-form .quote-feedback.is-error {
+  display: block;
+  background: #fdecea;
+  color: #b42318;
+  border: 1px solid #f5c2c7;
+}
+
+.contact .quote-form .quote-feedback.is-success {
+  display: block;
+  background: #e8f7ee;
+  color: #146c43;
+  border: 1px solid #badbcc;
 }
 
 /*--------------------------------------------------------------
