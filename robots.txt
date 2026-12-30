@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elingenierocyl.github.io/ferreteria/sitemap.xml
